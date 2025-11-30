@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tração Web - Landing Pages que Geram Resultados para o seu Negócio</title>
+    <meta name="description" content="Criação de landing pages e sites de alta conversão para pequenos e médios empreendedores. Tenha um site rápido, moderno e sem mensalidades!">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(90deg, #4f46e5, #7c3aed);
+            --primary-color: #4f46e5;
+            --secondary-color: #1f2937; /* Grafite escuro */
+            --background-color: #ffffff;
+            --surface-color: #f9fafb; /* Cinza bem claro */
+            --heading-color: #111827;
+            --text-color: #4b5563;
+            --white-color: #ffffff;
+            --font-family: 'Poppins', sans-serif;
+
+            /* NOVAS CORES DOS NICHOS */
+            --accent-barber: #ea580c; /* Laranja */
+            --accent-pet: #f59e0b;    /* Amarelo */
+            --accent-food: #ef4444;   /* Vermelho */
+            --accent-health: #0ea5e9; /* Azul */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-family); line-height: 1.7; color: var(--text-color); background-color: var(--background-color); }
+        .container { max-width: 1100px; margin: auto; overflow: hidden; padding: 0 20px; }
+        section { padding: 80px 0; }
+
+        h1, h2, h3 { font-family: var(--font-family); color: var(--heading-color); font-weight: 700; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 15px; }
+        h2 span { background: var(--primary-gradient); -webkit-background-clip: text; color: transparent; }
+        .section-subtitle { text-align: center; font-size: 1.1rem; color: #6b7280; max-width: 600px; margin: 0 auto 50px auto; }
+        
+        /* --- Header / Navegação --- */
+        .header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #e5e7eb; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo img { max-height: 90px; }
+        .nav-list { list-style: none; display: flex; }
+        .nav-list li { margin-left: 30px; }
+        .nav-list a { color: var(--secondary-color); text-decoration: none; font-weight: 600; transition: color 0.3s ease; }
+        .nav-list a:hover { color: var(--primary-color); }
+
+        /* --- Hero Section --- */
+        .hero { 
+            min-height: 90vh; 
+            display: flex; 
+            align-items: center; 
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('img/fundo2.png') no-repeat center center/cover;
+            color: var(--white-color);
+        }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero h1 { 
+            font-size: 3.5rem; 
+            line-height: 1.2; 
+            margin-bottom: 20px;
+            color: var(--white-color); 
+        }
+        .hero h1 span { 
+            background: var(--primary-gradient); 
+            -webkit-background-clip: text; 
+            color: transparent;  
+        }
+        .hero p { 
+            font-size: 1.25rem; 
+            margin-bottom: 30px;
+            color: var(--white-color);
+        }
+        
+        /* --- Botão CTA --- */
+        .cta-button { display: inline-block; background: var(--primary-gradient); color: var(--white-color); padding: 16px 35px; text-decoration: none; font-weight: 600; font-size: 1.1rem; border-radius: 8px; border: none; cursor: pointer; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .cta-button:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3); }
+
+        /* --- Seção de Benefícios --- */
+        #benefits { background-color: var(--surface-color); }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .benefit-card { background: var(--white-color); padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; }
+        .benefit-card .icon { font-size: 3rem; background: var(--primary-gradient); -webkit-background-clip: text; color: transparent; margin-bottom: 20px; }
+        .benefit-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        
+        /* --- Seção Portfólio (CLIENTES REAIS) --- */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .portfolio-card { background: var(--white-color); border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.07); transition: transform 0.3s ease; }
+        .portfolio-card:hover { transform: translateY(-5px); }
+        .portfolio-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .portfolio-info { padding: 25px; }
+        .portfolio-info h3 { font-size: 1.4rem; margin-bottom: 10px; }
+
+        /* --- NOVA ÁREA: MODELOS POR NICHO (ESTILOS ADICIONADOS) --- */
+        .niche-section { border-top: 1px solid #e5e7eb; padding-top: 60px; padding-bottom: 60px; }
+        .bg-gray { background-color: var(--surface-color); }
+        
+        .niche-header { text-align: center; margin-bottom: 40px; }
+        .niche-header h3 { font-size: 2rem; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--heading-color); }
+        
+        .models-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 30px;
+        }
+
+        .model-card {
+            background: var(--white-color);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .model-card:hover { transform: translateY(-5px); border-color: var(--primary-color); }
+
+        /* QUADRADO BRANCO PARA O PRINT */
+        .mockup-placeholder {
+            width: 100%;
+            height: 250px; /* Altura padrão para o print */
+            background-color: #f3f4f6; /* Cinza claro para destacar quando sem foto */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .mockup-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+        .placeholder-text { color: #9ca3af; text-align: center; }
+        .placeholder-text i { font-size: 3rem; margin-bottom: 10px; display: block; }
+
+        .model-footer { padding: 15px; text-align: center; border-top: 1px solid #f3f4f6; }
+        .model-footer h4 { font-size: 1.1rem; color: var(--text-color); }
+        
+        .btn-niche {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            border: 2px solid;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        /* Cores especificas dos botões de nicho */
+        .btn-barber { color: var(--accent-barber); border-color: var(--accent-barber); }
+        .btn-barber:hover { background: var(--accent-barber); color: #fff; }
+        
+        .btn-pet { color: var(--accent-pet); border-color: var(--accent-pet); }
+        .btn-pet:hover { background: var(--accent-pet); color: #fff; }
+
+        .btn-food { color: var(--accent-food); border-color: var(--accent-food); }
+        .btn-food:hover { background: var(--accent-food); color: #fff; }
+
+        .btn-health { color: var(--accent-health); border-color: var(--accent-health); }
+        .btn-health:hover { background: var(--accent-health); color: #fff; }
+        
+        /* --- Seção Como Funciona --- */
+        #process { background-color: var(--surface-color); }
+        .process-steps { display: flex; justify-content: space-between; gap: 30px; text-align: center; margin-top: 50px; }
+        .step { flex: 1; }
+        .step .icon { width: 80px; height: 80px; background: var(--primary-gradient); color: var(--white-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 20px auto; }
+        .step h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        
+        /* --- Seção Depoimentos --- */
+        .testimonials-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            margin: 0 auto;
+        }
+        .testimonial-card { background: var(--white-color); padding: 30px; border-radius: 10px; border: 1px solid #e5e7eb; display: flex; flex-direction: column; justify-content: space-between; }
+        .testimonial-card .stars { color: #f59e0b; margin-bottom: 15px; }
+        .testimonial-card p.quote { font-size: 1.1rem; font-style: italic; margin-bottom: 15px; }
+        .testimonial-card .author-info { font-weight: 600; }
+
+        /* --- CSS DA NOVA SEÇÃO DE INVESTIMENTO --- */
+        #investment { background-color: var(--white-color); } /* Alterado para branco pois o anterior era surface */
+        .investment-content { display: flex; align-items: flex-start; gap: 50px; }
+        .investment-column { flex: 1; }
+        .investment-list { list-style: none; margin-top: 20px; }
+        .investment-list li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; font-size: 1.1rem; }
+        .investment-list i { background: var(--primary-gradient); -webkit-background-clip: text; color: transparent; font-size: 1.5rem; margin-top: 5px; }
+        .why-us { background-color: var(--surface-color); padding: 30px; border-radius: 10px; border: 1px solid #e5e7eb; }
+
+        /* --- Seção CTA Final --- */
+        #contact { background: var(--secondary-color); text-align: center; }
+        #contact h2, #contact p { color: var(--white-color); }
+        #contact p { color: #d1d5db; }
+        .cta-button.whatsapp i { margin-right: 10px; }
+        
+        /* --- Footer --- */
+        footer { text-align: center; padding: 20px 0; background-color: #111827; color: #9ca3af; }
+        .footer-socials { margin-bottom: 10px; }
+        .footer-socials a { color: #fff; font-size: 1.8rem; margin: 0 10px; text-decoration: none; transition: color 0.3s ease; }
+        .footer-socials a:hover { color: var(--primary-color); }
+        .footerp { font-size: 0.9em; text-decoration: none; color: #9ca3af; margin-top: 5px; display: inline-block;}
+        .footerp:hover { text-decoration: underline; color: var(--white-color); }
+        
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .nav-list { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .process-steps { flex-direction: column; }
+            .investment-content { flex-direction: column; }
+            .navbar {display: flex; justify-content: center; align-items: center;}
+            .niche-header h3 { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="container navbar">
+            <a href="#hero" class="logo">
+                <img src="img/logo.png" alt="Logo Tração Web">
+            </a>
+            <ul class="nav-list">
+                <li><a href="#benefits">Vantagens</a></li>
+                <li><a href="#portfolio">Projetos</a></li>
+                <li><a href="#modelos">Modelos</a></li> <li><a href="#process">Como Funciona</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1>Sua empresa precisa de <span>mais</span> clientes?</h1>
+                <p>Nós criamos Landing Pages de alta performance que transformam visitantes em clientes, aumentando a tração do seu negócio no mundo digital.</p>
+                <a href="#contact" class="cta-button">QUERO UM ORÇAMENTO GRÁTIS</a>
+            </div>
+        </section>
+
+        <section id="benefits">
+            <div class="container">
+                <h2>Seu sucesso é nosso <span>objetivo</span></h2>
+                <p class="section-subtitle">Oferecemos a solução perfeita para empreendedores que buscam resultados sem complicação.</p>
+                <div class="benefits-grid">
+                    <div class="benefit-card"> <div class="icon"><i class="fa-solid fa-hand-holding-dollar"></i></div> <h3>Investimento Único</h3> <p>Pague apenas uma vez pelo desenvolvimento do seu site. Sem mensalidades ou taxas escondidas. Simples e transparente.</p> </div>
+                    <div class="benefit-card"> <div class="icon"><i class="fa-solid fa-rocket"></i></div> <h3>Entrega Rápida</h3> <p>Sabemos que seu tempo é valioso. Entregamos sua landing page profissional e pronta para vender em poucos dias.</p> </div>
+                    <div class="benefit-card"> <div class="icon"><i class="fa-solid fa-mobile-screen-button"></i></div> <h3>Design Moderno e Responsivo</h3> <p>Criamos sites com as melhores tecnologias, garantindo uma experiência perfeita no celular e no computador.</p> </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="container">
+                <h2>Projetos que geram <span>tração</span></h2>
+                <p class="section-subtitle">Confira alguns sites que desenvolvemos para negócios locais como o seu.</p>
+                <div class="portfolio-grid">
+                    <div class="portfolio-card">
+                       <a href="https://www.oficinadodiguinho.com.br" target="_blank"><img src="img/oficinadodiguinho.png" alt="Projeto Oficina do Diguinho"></a> 
+                        <div class="portfolio-info">
+                            <h3>Oficina do Diguinho</h3>
+                            <p>Landing page para oficina de motos, focada em serviços e credibilidade local.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                        <a href="https://lacerdagb.github.io/LucasGNV/" target="_blank"><img src="img/lucasgnv.png" alt="Projeto Lucas GNV"></a>
+                        <div class="portfolio-info">
+                            <h3>Lucas GNV</h3>
+                            <p>Página de vendas para conversora de GNV, destacando economia e segurança.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                       <a href="https://lacerdagb.github.io/BrothersTintas/" target="_blank"><img src="img/brothertintas.png" alt="brotherstintas"></a> 
+                        <div class="portfolio-info">
+                            <h3>Brothers Tintas</h3>
+                            <p>Página para captar clientes na venda de materiais de pintura</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="modelos"> <div class="container" style="text-align: center; padding-top: 60px;">
+                 <h2>Escolha seu <span>Modelo Ideal</span></h2>
+                 <p class="section-subtitle">Não sabe por onde começar? Veja nossos modelos pré-desenvolvidos para o seu nicho.</p>
+            </div>
+
+            <section class="niche-section bg-gray">
+                <div class="container">
+                    <div class="niche-header">
+                        <h3 style="color: var(--accent-barber)"><i class="fa-solid fa-scissors"></i> Barbearias & Salões</h3>
+                    </div>
+                    <div class="models-grid">
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"> <img src="img/Barber Club.png" alt="barbeiro"></i></div>
+                            </div>
+                            <div class="model-footer"><h4>Estilo Dark Moderno</h4></div>
+                        </div>
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"> <img src="img/Beauty Salon.png" alt="salao de beleza"></div>
+                            </div>
+                            <div class="model-footer"><h4>Estilo Clean/Clássico</h4></div>
+                        </div>
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/muse.png" alt="salao muse"</span></div>
+                            </div>
+                            <div class="model-footer"><h4>Estilo Urbano/Jovem</h4></div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5521974477338?text=Gostei%20dos%20modelos%20de%20Barbearia" class="btn-niche btn-barber" target="_blank">QUERO UM SITE ASSIM</a>
+                </div>
+            </section>
+
+            <section class="niche-section">
+                <div class="container">
+                    <div class="niche-header">
+                        <h3 style="color: var(--accent-pet)"><i class="fa-solid fa-paw"></i> Pet Shop & Veterinária</h3>
+                    </div>
+                    <div class="models-grid">
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/arenapet.png" alt="arena pet"></span></div>
+                            </div>
+                            <div class="model-footer"><h4>Foco em Petshop Completo</h4></div>
+                        </div>
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/petshopmodelo.png" alt="petshop"></span></div>
+                            </div>
+                            <div class="model-footer"><h4>Foco em Clínica Veterinária</h4></div>
+                        </div>
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/boutique.png" alt="banho no cachorro"></span></div>
+                            </div>
+                            <div class="model-footer"><h4>Foco em Estética Animal</h4></div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5521974477338?text=Gostei%20dos%20modelos%20de%20Petshop" class="btn-niche btn-pet" target="_blank">QUERO UM SITE ASSIM</a>
+                </div>
+            </section>
+
+            <section class="niche-section bg-gray">
+                <div class="container">
+                    <div class="niche-header">
+                        <h3 style="color: var(--accent-food)"><i class="fa-solid fa-utensils"></i> Gastronomia & Delivery</h3>
+                    </div>
+                    <div class="models-grid">
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/pizzaria.png" alt="pizzaria"></span></div>
+                            </div>
+                            <div class="model-footer"><h4>Pizzaria</h4></div>
+                        </div>
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/seucafe.png" alt="cafeteria"> </span></div>
+                            </div>
+                            <div class="model-footer"><h4>Cafeteria</h4></div>
+                        </div>
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/confeiteria.png" alt="Casa do bolo"> </span></div>
+                            </div>
+                            <div class="model-footer"><h4>Casa do Bolo</h4></div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5521974477338?text=Gostei%20dos%20modelos%20de%20Restaurante" class="btn-niche btn-food" target="_blank">QUERO UM SITE ASSIM</a>
+                </div>
+            </section>
+
+             <section class="niche-section">
+                <div class="container">
+                    <div class="niche-header">
+                        <h3 style="color: var(--accent-health)"><i class="fa-solid fa-heart-pulse"></i> Clínicas & Saúde</h3>
+                    </div>
+                    <div class="models-grid">
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/fisio.png" alt="fisioterapia"> </span></div>
+                            </div>
+                            <div class="model-footer"><h4>Fisioterapia</h4></div>
+                        </div>
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/dentista.png" alt="dentista"> </span></div>
+                            </div>
+                            <div class="model-footer"><h4>Dentista</h4></div>
+                        </div>
+                        <div class="model-card">
+                            <div class="mockup-placeholder">
+                                <div class="placeholder-text"><img src="img/vitalis.png" alt="consultório"> </span></div>
+                            </div>
+                            <div class="model-footer"><h4>Clínica de Saúde</h4></div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/5521974477338?text=Gostei%20dos%20modelos%20de%20Saude" class="btn-niche btn-health" target="_blank">QUERO UM SITE ASSIM</a>
+                </div>
+            </section>
+
+        </div>
+        <section id="process">
+            <div class="container">
+                <h2>Seu site no ar em <span>4 passos</span></h2>
+                <p class="section-subtitle">Nosso processo é simples, rápido e transparente do início ao fim.</p>
+                <div class="process-steps">
+                    <div class="step"> <div class="icon">1</div> <h3>Briefing</h3> <p>Conversamos para entender seu negócio, seu público e seus objetivos.</p> </div>
+                    <div class="step"> <div class="icon">2</div> <h3>Criação</h3> <p>Desenvolvemos o design e a estrutura da sua landing page com foco em resultados.</p> </div>
+                    <div class="step"> <div class="icon">3</div> <h3>Revisão</h3> <p>Você revisa todo o material e solicita os ajustes necessários para ficar perfeito.</p> </div>
+                    <div class="step"> <div class="icon">4</div> <h3>Lançamento</h3> <p>Com tudo aprovado, colocamos seu novo site no ar, pronto para atrair clientes.</p> </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="investment">
+            <div class="container">
+                <h2>Um site não é custo, é <span>investimento</span></h2>
+                <p class="section-subtitle">Veja como uma landing page profissional se torna o melhor funcionário da sua empresa.</p>
+                <div class="investment-content">
+                    <div class="investment-column why-site">
+                        <h3>O que um site faz por você:</h3>
+                        <ul class="investment-list">
+                            <li><i class="fa-solid fa-shield-halved"></i> <div><strong>Aumenta sua Credibilidade</strong><p>Um site profissional mostra que seu negócio é sério e confiável.</p></div></li>
+                            <li><i class="fa-solid fa-clock"></i> <div><strong>Fica Visível 24/7</strong><p>Seu negócio pode ser encontrado por novos clientes a qualquer hora do dia.</p></div></li>
+                            <li><i class="fa-solid fa-bullseye"></i> <div><strong>Atrai os Clientes Certos</strong><p>Otimizado para buscas, seu site atrai pessoas que já estão procurando pelo seu serviço.</p></div></li>
+                            <li><i class="fa-solid fa-trophy"></i> <div><strong>Coloca você à frente</strong><p>Enquanto seus concorrentes usam apenas redes sociais, você tem um canal de vendas profissional.</p></div></li>
+                        </ul>
+                    </div>
+                    <div class="investment-column why-us">
+                        <h3>Por que escolher a Tração Web?</h3>
+                        <p>Nós entendemos a realidade do pequeno empreendedor. Por isso, nosso foco é entregar a melhor solução, com a melhor condição:</p>
+                        <ul class="investment-list">
+                            <li><i class="fa-solid fa-rocket"></i> <div><strong>Entrega Rápida</strong><p>Seu site no ar em tempo recorde.</p></div></li>
+                            <li><i class="fa-solid fa-wallet"></i> <div><strong>Investimento Único</strong><p>Sem mensalidades ou taxas surpresa.</p></div></li>
+                            <li><i class="fa-solid fa-lightbulb"></i> <div><strong>Foco em Resultados</strong><p>Criamos cada detalhe pensando em gerar contatos e vendas para você.</p></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact">
+            <div class="container">
+                <h2>Vamos dar <span>tração</span> ao seu negócio?</h2>
+                <p class="section-subtitle">Chega de perder clientes para a concorrência. Fale comigo agora pelo WhatsApp e receba uma proposta sem compromisso.</p>
+                <a href="https://wa.me/5521974477338?text=Olá!%20Vi%20o%20site%20da%20Tração%20Web%20e%20gostaria%20de%20um%20orçamento." target="_blank" class="cta-button whatsapp">
+                    <i class="fab fa-whatsapp"></i> SOLICITAR ORÇAMENTO</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+             <div class="footer-socials">
+                <a href="https://www.instagram.com/tracaoweb/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+             </div>
+             <p>© 2025 Tração Web - Todos os direitos reservados</p>
+             <a href="https://www.linkedin.com/in/gabriel-lacerda03/" target="_blank" class="footerp">Desenvolvido por Gabriel Lacerda 💻🌐</a>
+        </div>
+    </footer>
+
+</body>
+</html>
